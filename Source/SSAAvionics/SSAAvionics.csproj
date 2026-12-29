@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SSAAvionics</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Shaders/**" />
+    <Reference Include="UnityEngine"><HintPath>$(Managed)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Managed)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Managed)/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(Managed)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AssetBundleModule"><HintPath>$(Managed)/UnityEngine.AssetBundleModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(Managed)/UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(Managed)/UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(Managed)/UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(Managed)/UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="AvionicsSystems"><HintPath>$(GameData)/MOARdV/AvionicsSystems/AvionicsSystems.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MoonSharp.Interpreter"><HintPath>$(GameData)/MOARdV/AvionicsSystems/MoonSharp.Interpreter.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameData)/000_Harmony/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <EmbeddedResource Include="Resources/ssa-hud-windows" LogicalName="SSAAvionics.Hud.Windows" />
+    <EmbeddedResource Include="Resources/SSA_C6_Entry.gz" LogicalName="SSAAvionics.C6.Entry" />
+  </ItemGroup>
+</Project>

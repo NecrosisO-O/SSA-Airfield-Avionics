@@ -1,0 +1,12 @@
+*.cs text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csproj text eol=lf
+*.props text eol=lf
+*.shader text eol=lf
+*.cginc text eol=lf
+LICENSE text eol=lf
+*.jpg binary
+*.png binary
+*.gz binary
+ssa-hud-windows binary

@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <!-- dotnet build -p:KSPDir="C:/Path/To/Kerbal Space Program" (or set the environment variable KSPDir) -->
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <Deterministic>true</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Managed>$(KSPDir)/KSP_x64_Data/Managed</Managed>
+    <GameData>$(KSPDir)/GameData</GameData>
+    <NoWarn>$(NoWarn);CS0414;CS0649;MSB3277</NoWarn>
+  </PropertyGroup>
+  <Target Name="CheckKsp" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(Managed)/Assembly-CSharp.dll')">
+    <Error Text="KSP not found. Pass the folder of the game: -p:KSPDir=&quot;C:/Path/To/Kerbal Space Program&quot;" />
+  </Target>
+</Project>
