@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 
 namespace SSAAvionics
@@ -125,7 +126,7 @@ namespace SSAAvionics
                         }
                         var c = new Clip { Audio = audio };
                         float g; bool l;
-                        if (float.TryParse(n.GetValue("gain"), out g)) c.Gain = g;
+                        if (float.TryParse(n.GetValue("gain"), NumberStyles.Float, CultureInfo.InvariantCulture, out g)) c.Gain = g;
                         if (bool.TryParse(n.GetValue("loop"), out l)) c.Loop = l;
                         library[id] = c;
                     }
