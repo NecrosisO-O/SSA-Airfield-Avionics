@@ -35,23 +35,50 @@ namespace SSAAvionics
             _input = "";
         }
 
+        // "200/" or "/": an optional ASCII-digit speed and the single slash before an altitude.
+        private static bool IsSpeedPrefix(string text)
+        {
+            if (!text.EndsWith("/", StringComparison.Ordinal)) return false;
+            for (int i = 0; i < text.Length - 1; i++)
+                if (text[i] < '0' || text[i] > '9') return false;
+            return true;
+        }
+
+        // Toggles the sign of the altitude after "[speed]/", or of the whole entry without a slash.
+        // The altitude may still be empty ("200/" <-> "200/-"), but A/B needs at least one digit before it.
+        // Decimal points are only for plain numbers (USER WPT coordinates), never with a slash or A/B.
+        private static bool ToggleSign(ref string text)
+        {
+            int start = text.IndexOf('/') + 1;
+            if (start > 0 && !IsSpeedPrefix(text.Substring(0, start))) return false;
+            bool negative = start < text.Length && text[start] == '-';
+            int first = negative ? start + 1 : start;
+            int end = text.Length;
+            bool bound = end > first && (text[end - 1] == 'A' || text[end - 1] == 'B');
+            if (bound) end--;
+            if (bound && end == first) return false;
+            bool allowDecimal = start == 0 && !bound;
+            for (int i = first; i < end; i++)
+                if ((text[i] < '0' || text[i] > '9') && !(allowDecimal && text[i] == '.')) return false;
+            text = negative ? text.Remove(start, 1) : text.Insert(start, "-");
+            return true;
+        }
+
         public double Append(string value)
         {
             if (string.IsNullOrEmpty(value) || _message != null) return Scratchpad.Length;
             string text = _delete ? "" : _input;
             if (value == "+/-")
             {
-                if (text.StartsWith("-", StringComparison.Ordinal)) text = text.Substring(1);
-                else text = "-" + text;
-                for (int i = text.StartsWith("-", StringComparison.Ordinal) ? 1 : 0; i < text.Length; i++)
-                    if ((text[i] < '0' || text[i] > '9') && text[i] != '.') return Error();
+                if (!ToggleSign(ref text)) return Error();
             }
             else
             {
                 foreach (char c in value.ToUpperInvariant())
                 {
                     if (text.Length >= Columns || !((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
-                        c == '.' || c == '/' || c == ' ' || (c == '-' && text.Length == 0))) return Error();
+                        c == '.' || c == '/' || c == ' ' ||
+                        (c == '-' && (text.Length == 0 || IsSpeedPrefix(text))))) return Error();
                     text += c;
                 }
             }
